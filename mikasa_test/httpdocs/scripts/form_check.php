@@ -17,7 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET')
 		exit;
 	}
 	
-	echo('<!DOCTYPE html><html><head><title>Muse PHP Diagnostics</title>');
+	echo('<!DOCTYPE html><html><head>
+    <meta name="robots" content="noindex"><title>Muse PHP Diagnostics</title>');
 	echo('<style type="text/css">body { font: 14pt Myriad Pro, Arial, Helvetica;}ul { list-style-type: none; }');
 	echo(' h1 { background-color: #CCCCCC; padding: 2px;} label {display: inline-block; width: 100px; vertical-align: top;}');
 	echo('.good:before { color: green; content:\'\2713\0020\';} .bad:before {color: red; content: \'X\0020\';}');
