@@ -1,0 +1,6 @@
+理解の足りない問題を書き写し、
+Transcribe the problems where understanding is insufficient,
+自分でCHAR2レベルで英訳する。
+and translate them into English at CHAR2 level by myself。
+これは外部ファイルからのデータ例です。
+This is an example of data from an external file.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>和英対訳表示 (外部ファイル)</title>
+    <style>
+        .translation-item {
+            margin-bottom: 1em;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .japanese {
+            font-weight: bold;
+            margin-bottom: 0.5em;
+        }
+        .english {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div id="translationContainer">
+        <p id="loading">データを読み込み中...</p>
+    </div>
+
+    <script>
+        async function loadAndDisplayData() {
+            try {
+                const response = await fetch('data.txt');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const rawTextData = await response.text();
+                const translationContainer = document.getElementById('translationContainer');
+                document.getElementById('loading').style.display = 'none'; // ローディングメッセージを非表示に
+
+                const pairs = rawTextData.split('\n');
+
+                for (let i = 0; i < pairs.length; i += 2) {
+                    if (pairs[i] && pairs[i + 1]) {
+                        const japanese = pairs[i].trim();
+                        const english = pairs[i + 1].trim();
+
+                        const itemDiv = document.createElement('div');
+                        itemDiv.classList.add('translation-item');
+
+                        const japaneseDiv = document.createElement('div');
+                        japaneseDiv.classList.add('japanese');
+                        japaneseDiv.textContent = japanese;
+
+                        const englishDiv = document.createElement('div');
+                        englishDiv.classList.add('english');
+                        englishDiv.textContent = english;
+
+                        itemDiv.appendChild(japaneseDiv);
+                        itemDiv.appendChild(englishDiv);
+                        translationContainer.appendChild(itemDiv);
+                    }
+                }
+            } catch (error) {
+                console.error('データの読み込みエラー:', error);
+                document.getElementById('translationContainer').textContent = 'データの読み込みに失敗しました。';
+            }
+        }
+
+        loadAndDisplayData();
+    </script>
+</body>
+</html>
